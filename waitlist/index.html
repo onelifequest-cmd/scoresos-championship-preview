@@ -287,6 +287,13 @@
   /* Patrick headline change: longer headline, sized to wrap gracefully */
   .hero h1{font-size:clamp(30px,3.9vw,50px); line-height:1.16; max-width:1000px; margin-inline:auto; text-wrap:balance}
   @media (max-width:680px){ .hero h1{font-size:31px; line-height:1.18} }
+
+  /* Patrick: ecosystem explainer video where the hero Maxine card was */
+  .hero-eco{width:100%; margin-top:4px}
+  .eco-video{width:min(900px,100%); margin:0 auto; aspect-ratio:16/9; background-image:url('./assets/brand/ecosystem-explainer-poster.jpg')}
+  .eco-video video{width:100%; height:100%; object-fit:contain; background:#000}
+  .hero-sound.has-controls{display:none}
+  @media (max-width:680px){ .hero-eco{margin-top:0} .eco-video{width:calc(100% + 12px); border-radius:16px} }
 </style>
 </head>
 <body>
@@ -342,19 +349,18 @@
           <li>Business growth</li>
         </ul>
       </div>
-      <div class="hero-visual">
-        <div class="maxine-card">
-          <div class="maxine-photo">
-            <img src="./assets/brand/maxine-web.jpg" alt="Maxine, the ScoreOS AI assistant" width="600" height="696">
-            <span class="maxine-badge">MAXINE AI</span>
-          </div>
-          <div class="maxine-caption">
-            <strong>Meet Maxine.</strong>
-            <span>Your AI-powered credit repair assistant.</span>
-          </div>
+      <div class="hero-visual hero-eco">
+        <!-- Patrick's ecosystem explainer video replaces the static "Meet Maxine." hero card (badges/pills removed) -->
+        <div class="hero-video eco-video">
+          <video id="ecoVideo" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/brand/ecosystem-explainer-poster.jpg" aria-label="ScoreOS goal-driven financial ecosystem explainer video">
+            <source src="./assets/brand/ecosystem-explainer.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="hero-sound" id="ecoSound" aria-pressed="false" aria-label="Unmute video">
+            <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+            <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+            <span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>
+          </button>
         </div>
-        <div class="float-chip c1"><i></i>Dispute letters prepped</div>
-        <div class="float-chip c2"><i></i>All 3 bureaus tracked</div>
       </div>
     </div>
   </section>
@@ -800,20 +806,43 @@
 </script>
 <script>
 (function(){
-  var v=document.getElementById('heroVideo'), b=document.getElementById('heroSound');
-  if(!v||!b) return;
-  v.muted=true; v.setAttribute('muted','');
-  var tryPlay=function(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
-  tryPlay();
-  document.addEventListener('touchstart', function once(){ if(v.paused) tryPlay(); document.removeEventListener('touchstart', once); }, {passive:true});
-  b.addEventListener('click', function(){
-    var on = v.muted;
-    v.muted = !on;
-    if(on){ v.currentTime = v.currentTime; }
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', on ? 'Mute video' : 'Unmute video');
-    tryPlay();
+  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound']].map(function(p){
+    return {v:document.getElementById(p[0]), b:document.getElementById(p[1])};
+  }).filter(function(p){ return p.v && p.b; });
+  if(!pairs.length) return;
+  var tryPlay=function(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
+  function setState(p, on){
+    p.b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    p.b.setAttribute('aria-label', on ? 'Mute video' : 'Unmute video');
+    if(on){ p.v.setAttribute('controls',''); p.b.classList.add('has-controls'); }
+    else { p.v.removeAttribute('controls'); p.b.classList.remove('has-controls'); }
+  }
+  function mute(p){ p.v.muted=true; setState(p,false); }
+  pairs.forEach(function(p){
+    p.v.muted=true; p.v.setAttribute('muted',''); setState(p,false);
+    tryPlay(p.v);
+    p.b.addEventListener('click', function(){
+      var turnOn = p.v.muted;
+      if(turnOn){
+        pairs.forEach(function(o){ if(o!==p) mute(o); });
+        p.v.muted=false; setState(p,true);
+      } else { mute(p); }
+      tryPlay(p.v);
+    });
+    /* Native controls (shown while unmuted): keep the other video muted, sync state */
+    p.v.addEventListener('volumechange', function(){
+      if(!p.v.muted && p.v.volume>0){
+        pairs.forEach(function(o){ if(o!==p && !o.v.muted) mute(o); });
+        setState(p,true);
+      } else if(p.v.muted){ setState(p,false); }
+    });
   });
+  document.addEventListener('touchstart', function once(){ pairs.forEach(function(p){ if(p.v.paused) tryPlay(p.v); }); document.removeEventListener('touchstart', once); }, {passive:true});
+  /* Play the explainer only while it is on screen (saves mobile data/battery) */
+  var eco=document.getElementById('ecoVideo');
+  if(eco && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) tryPlay(eco); else eco.pause(); }); }, {threshold:0.15}).observe(eco);
+  }
 })();
 </script>
 </body>
