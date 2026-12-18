@@ -294,6 +294,19 @@
   .eco-video video{width:100%; height:100%; object-fit:contain; background:#000}
   .hero-sound.has-controls{display:none}
   @media (max-width:680px){ .hero-eco{margin-top:0} .eco-video{width:calc(100% + 12px); border-radius:16px} }
+
+  /* Patrick: Consumer Law Library featured section */
+  .lawlib{background:linear-gradient(180deg,var(--off) 0%, #fff 100%); border-top:1px solid var(--line); text-align:center}
+  .lawlib .lawlib-head{max-width:880px; margin-bottom:30px}
+  .law-video{width:min(900px,100%); margin:0 auto; aspect-ratio:16/9; background-image:url('./assets/brand/consumer-law-library-poster.jpg')}
+  .law-video video{width:100%; height:100%; object-fit:contain; background:#000}
+  .law-cards{display:grid; grid-template-columns:repeat(2,minmax(0,440px)); justify-content:center; gap:22px; margin:30px auto 0}
+  .law-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:28px 26px; box-shadow:0 12px 28px -24px rgba(1,51,20,.4); text-align:center}
+  .law-card .ico{width:52px; height:52px; border-radius:16px; background:var(--green-deep); display:flex; align-items:center; justify-content:center; margin:0 auto 16px}
+  .law-card .ico svg{width:26px; height:26px}
+  .law-card h3{font-size:21px; font-weight:800; margin-bottom:8px}
+  .law-card p{color:var(--muted); font-size:15.5px}
+  @media (max-width:680px){ .law-cards{grid-template-columns:1fr; gap:16px; margin-top:22px} .law-video{border-radius:16px} }
 </style>
 </head>
 <body>
@@ -360,6 +373,39 @@
             <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
             <span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>
           </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSUMER LAW LIBRARY (Patrick: "Add this video next") -->
+  <section class="lawlib" id="law-library" aria-labelledby="lawlib-title">
+    <div class="wrap">
+      <div class="sec-head lawlib-head">
+        <span class="eyebrow -center">Consumer Law · One-Click Disputing</span>
+        <h2 id="lawlib-title">Extensive Consumer Law Library. One-Click Automatic Disputing.</h2>
+        <p>Dispute negative items on any credit report with an extremely extensive, AI-backed consumer law library — paired with Fully Automatic Disputing that takes your client from onboarded to letters drafted in one click.</p>
+      </div>
+      <div class="hero-video law-video">
+        <video id="lawVideo" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/brand/consumer-law-library-poster.jpg" aria-label="Score OS mascot opening the doors to the Extensive Consumer Law Library backed by AI">
+          <source src="./assets/brand/consumer-law-library.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="hero-sound" id="lawSound" aria-pressed="false" aria-label="Unmute video">
+          <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+          <span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>
+        </button>
+      </div>
+      <div class="law-cards">
+        <div class="law-card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FCC325" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg></div>
+          <h3>Extensive Consumer Law Library</h3>
+          <p>Built for disputing negative items on any credit report, backed by AI.</p>
+        </div>
+        <div class="law-card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FCC325" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>Fully Automatic Disputing</h3>
+          <p>Go from client onboarded to dispute letters drafted in one click.</p>
         </div>
       </div>
     </div>
@@ -806,7 +852,7 @@
 </script>
 <script>
 (function(){
-  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound']].map(function(p){
+  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound'],['lawVideo','lawSound']].map(function(p){
     return {v:document.getElementById(p[0]), b:document.getElementById(p[1])};
   }).filter(function(p){ return p.v && p.b; });
   if(!pairs.length) return;
@@ -838,11 +884,13 @@
     });
   });
   document.addEventListener('touchstart', function once(){ pairs.forEach(function(p){ if(p.v.paused) tryPlay(p.v); }); document.removeEventListener('touchstart', once); }, {passive:true});
-  /* Play the explainer only while it is on screen (saves mobile data/battery) */
-  var eco=document.getElementById('ecoVideo');
-  if(eco && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) tryPlay(eco); else eco.pause(); }); }, {threshold:0.15}).observe(eco);
-  }
+  /* Play the explainer and law-library videos only while on screen (saves mobile data/battery) */
+  ['ecoVideo','lawVideo'].forEach(function(id){
+    var eco=document.getElementById(id);
+    if(eco && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) tryPlay(eco); else eco.pause(); }); }, {threshold:0.15}).observe(eco);
+    }
+  });
 })();
 </script>
 </body>
