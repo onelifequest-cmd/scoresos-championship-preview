@@ -283,6 +283,10 @@
     .hero-sound{right:8px; bottom:8px; min-height:34px; padding:0 11px; font-size:12.5px}
     .foot{align-items:center}
   }
+
+  /* Patrick headline change: longer headline, sized to wrap gracefully */
+  .hero h1{font-size:clamp(30px,3.9vw,50px); line-height:1.16; max-width:1000px; margin-inline:auto; text-wrap:balance}
+  @media (max-width:680px){ .hero h1{font-size:31px; line-height:1.18} }
 </style>
 </head>
 <body>
@@ -325,7 +329,7 @@
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">Early access · Waitlist now open</span>
-        <h1 id="hero-title">The <span class="hl">All-in-One</span> Credit Repair &amp; Funding Software</h1>
+        <h1 id="hero-title">Top-Rated <span class="hl">Goal-Driven</span> Financial Ecosystem That Matches Optimized Credit With Opportunities</h1>
         <p class="sub">Meet ScoreOS, the all-in-one financial operating system built for credit repair professionals, funding brokers and financial entrepreneurs, powered by Maxine. Be first in line for early access.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold js-waitlist" href="#waitlist">Get Early Access <span class="arrow" aria-hidden="true">→</span></a>
