@@ -326,6 +326,17 @@
   .law-callouts span{display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; border:1.5px solid rgba(252,195,37,.8); background:rgba(255,255,255,.06); color:#fff; font-weight:800; font-size:14.5px}
   .law-callouts span::before{content:"✓"; color:var(--gold); font-weight:900}
   @media (max-width:680px){ .law-feature{margin-top:22px; padding:32px 20px 28px; border-radius:22px} .law-callouts span{font-size:13.5px; padding:8px 14px} }
+
+  /* Patrick: Funding OS video + Funding OS card screenshot + highlight card */
+  .fundingfeat{background:#fff; border-top:1px solid var(--line); text-align:center; padding-top:44px}
+  .funding-video{width:min(900px,100%); margin:0 auto; aspect-ratio:16/9; background-image:url('./assets/brand/funding-os-feature-poster.jpg')}
+  .funding-video video{width:100%; height:100%; object-fit:contain; background:#000}
+  .funding-shot{width:min(440px,100%); margin:30px auto 0; border-radius:24px; overflow:hidden; background:#fff; border:1px solid var(--line);
+    box-shadow:0 30px 60px -28px rgba(1,51,20,.45), 0 0 0 5px #fff, 0 0 0 6px rgba(1,51,20,.10)}
+  .funding-shot img{display:block; width:100%; height:auto}
+  .funding-feature{margin-top:30px}
+  .funding-feature h3{max-width:760px}
+  @media (max-width:680px){ .fundingfeat{padding-top:30px} .funding-video{border-radius:16px} .funding-shot{width:min(360px,100%); margin-top:22px; border-radius:18px} .funding-feature{margin-top:22px} }
 </style>
 </head>
 <body>
@@ -425,6 +436,31 @@
           <span>Extensive Consumer Law Library</span>
           <span>Onboarded → Letters Drafted in 1 Click!</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNDING OS (Patrick: "Add this under it, and then put a screenshot of the funding OS card under it") -->
+  <section class="fundingfeat" id="funding-os-feature" aria-labelledby="funding-feature-title">
+    <div class="wrap">
+      <div class="hero-video funding-video">
+        <video id="fundVideo" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/brand/funding-os-feature-poster.jpg" aria-label="Score OS Funding OS feature video">
+          <source src="./assets/brand/funding-os-feature.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="hero-sound" id="fundSound" aria-pressed="false" aria-label="Unmute video">
+          <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+          <span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>
+        </button>
+      </div>
+      <figure class="funding-shot">
+        <img src="./assets/brand/funding-os-card-screenshot.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Funding OS card: the Opportunities screen in Score OS showing the client opportunity matrix and Fully automatic client messages">
+      </figure>
+      <div class="law-feature funding-feature">
+        <span class="law-pill">Built-In Funding Engine</span>
+        <h3 id="funding-feature-title">Fully Automated Funding CRM</h3>
+        <div class="law-divider" aria-hidden="true"></div>
+        <p>A fully automated funding CRM to keep track of and nurture your funding clients — from intake to approval, without leaving Scores OS.</p>
       </div>
     </div>
   </section>
@@ -870,7 +906,7 @@
 </script>
 <script>
 (function(){
-  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound'],['lawVideo','lawSound']].map(function(p){
+  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound'],['lawVideo','lawSound'],['fundVideo','fundSound']].map(function(p){
     return {v:document.getElementById(p[0]), b:document.getElementById(p[1])};
   }).filter(function(p){ return p.v && p.b; });
   if(!pairs.length) return;
@@ -903,7 +939,7 @@
   });
   document.addEventListener('touchstart', function once(){ pairs.forEach(function(p){ if(p.v.paused) tryPlay(p.v); }); document.removeEventListener('touchstart', once); }, {passive:true});
   /* Play the explainer and law-library videos only while on screen (saves mobile data/battery) */
-  ['ecoVideo','lawVideo'].forEach(function(id){
+  ['ecoVideo','lawVideo','fundVideo'].forEach(function(id){
     var eco=document.getElementById(id);
     if(eco && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) tryPlay(eco); else eco.pause(); }); }, {threshold:0.15}).observe(eco);
