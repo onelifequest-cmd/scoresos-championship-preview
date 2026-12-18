@@ -119,6 +119,15 @@
   .card[data-crop="bottom"] .card__media :is(img, video){transform:scale(calc(1 / 0.8125)); transform-origin:50% 0}
   .card__pill{flex:none; margin:8px 2px 2px; padding:.6em .8em; border:2px solid var(--gold); border-radius:12px; background:#fff; color:var(--green-mid);
     font-weight:800; line-height:1.2; text-align:center; font-size:14.5px; text-wrap:balance; box-shadow:0 6px 14px -8px rgba(1,74,29,.35)}
+  /* Card voiceover sound toggle: sits under the pill label, never over the video */
+  .card__sound{display:none; align-self:center; align-items:center; gap:7px; margin:8px 0 2px; min-height:34px; padding:0 14px; border-radius:999px;
+    border:1.5px solid rgba(252,195,37,.95); background:var(--green-deep); color:#fff; font:700 13px/1 'Inter',system-ui,sans-serif; cursor:pointer}
+  .card.is-active .card__sound{display:inline-flex}
+  .card__sound svg{width:16px; height:16px}
+  .card__sound .ico-on, .card__sound .lbl-on{display:none}
+  .card__sound[aria-pressed="true"] .ico-on, .card__sound[aria-pressed="true"] .lbl-on{display:inline-block}
+  .card__sound[aria-pressed="true"] .ico-muted, .card__sound[aria-pressed="true"] .lbl-muted{display:none}
+  .card__sound[aria-pressed="true"]{background:var(--gold); color:var(--green-deep)}
   .car-controls{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:4px}
   .car-btn{width:50px; height:50px; border-radius:50%; border:1.5px solid #D3DDCB; background:#fff; color:var(--green-deep); font-size:22px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 8px 18px -12px rgba(1,51,20,.4)}
   .car-btn:hover{background:var(--gold); border-color:var(--gold)}
@@ -760,7 +769,12 @@
         '<img src="' + c.poster + '" alt="' + c.title + ' preview" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async" draggable="false">' +
         '<video muted loop playsinline webkit-playsinline preload="none" poster="' + c.poster + '" data-src="' + c.video + '" aria-label="' + c.title + ' video"></video>' +
       '</div>' +
-      '<div class="card__pill">' + c.title + '</div>';
+      '<div class="card__pill">' + c.title + '</div>' +
+      '<button type="button" class="card__sound" aria-pressed="false" aria-label="Unmute ' + c.title + ' video">' +
+        '<svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>' +
+        '<svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>' +
+        '<span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>' +
+      '</button>';
     track.appendChild(art);
     cards.push(art);
 
@@ -782,6 +796,7 @@
 
   function setActive(i) {
     if (i === active && cards[i].classList.contains('is-active')) return;
+    var prevActive = active;
     active = i;
     cards.forEach(function (card, j) {
       var on = j === i;
@@ -798,6 +813,7 @@
       }
     });
     Array.prototype.forEach.call(dots.children, function (d, j) { d.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    if (window.__cardSoundActiveChanged) window.__cardSoundActiveChanged(cards[i], cards[prevActive]);
   }
 
   function nearestIndex() {
@@ -937,6 +953,41 @@
       } else if(p.v.muted){ setState(p,false); }
     });
   });
+  /* Card voiceovers: one sound toggle per feature card (under the pill), wired into the same mutual-mute controller */
+  var cardItems = Array.prototype.map.call(document.querySelectorAll('#track .card'), function(card){
+    return {card:card, v:card.querySelector('video'), b:card.querySelector('.card__sound')};
+  }).filter(function(c){ return c.v && c.b; });
+  function setCardState(c, on){
+    c.b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var name=(c.b.getAttribute('aria-label')||'').replace(/^(Unmute|Mute) /,'');
+    c.b.setAttribute('aria-label', (on ? 'Mute ' : 'Unmute ') + name);
+  }
+  function muteCard(c){ c.v.muted=true; setCardState(c,false); }
+  function muteAllCards(except){ cardItems.forEach(function(c){ if(c!==except && !c.v.muted) muteCard(c); }); }
+  function loadCard(v){ if(!v.getAttribute('src') && v.dataset.src){ v.src=v.dataset.src; v.addEventListener('loadeddata', function(){ v.classList.add('is-ready'); }, {once:true}); v.load(); } }
+  cardItems.forEach(function(c){
+    c.v.muted=true;
+    c.b.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(c.v.muted){
+        pairs.forEach(function(o){ mute(o); });
+        muteAllCards(c);
+        loadCard(c.v);
+        c.v.muted=false; setCardState(c,true);
+        tryPlay(c.v);
+      } else { muteCard(c); }
+    });
+  });
+  /* When the carousel moves to another card, silence the card that was playing sound */
+  window.__cardSoundActiveChanged = function(nowCard){
+    cardItems.forEach(function(c){ if(c.card!==nowCard && !c.v.muted) muteCard(c); });
+  };
+  /* Feature videos: when one is unmuted (button or native controls), silence any card voiceover */
+  pairs.forEach(function(p){
+    p.v.addEventListener('volumechange', function(){ if(!p.v.muted && p.v.volume>0) muteAllCards(null); });
+    p.b.addEventListener('click', function(){ if(!p.v.muted) muteAllCards(null); });
+  });
+
   document.addEventListener('touchstart', function once(){ pairs.forEach(function(p){ if(p.v.paused) tryPlay(p.v); }); document.removeEventListener('touchstart', once); }, {passive:true});
   /* Play the explainer and law-library videos only while on screen (saves mobile data/battery) */
   ['ecoVideo','lawVideo','fundVideo'].forEach(function(id){
