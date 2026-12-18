@@ -354,6 +354,13 @@
   .funding-feature h3{max-width:760px}
   @media (max-width:680px){ .fundingfeat{padding-top:30px} .funding-video{border-radius:16px} .funding-shot{width:min(360px,100%); margin-top:22px; border-radius:18px} .funding-feature{margin-top:22px} }
 
+  /* Patrick: Outsource Portal feature video + highlight card (how easy it makes an outsourcer's job) */
+  .outsource-video{width:min(900px,100%); margin:44px auto 0; aspect-ratio:16/9; background-image:url('./assets/brand/outsource-portal-feature-poster.jpg')}
+  .outsource-video video{width:100%; height:100%; object-fit:contain; background:#000}
+  .outsource-feature{margin-top:30px}
+  .outsource-feature h3{max-width:760px}
+  @media (max-width:680px){ .outsource-video{margin-top:30px; border-radius:16px} .outsource-feature{margin-top:22px} }
+
   /* Patrick: switching from other software, we help with the transition 100% */
   .migration-card{position:relative; max-width:900px; margin:28px auto 0; padding:40px 44px 38px; border-radius:28px; overflow:hidden; text-align:center;
     background:linear-gradient(180deg,#FFFDF6 0%, #FBF7EA 100%); border:2px solid var(--green-deep);
@@ -487,6 +494,23 @@
         <h3 id="funding-feature-title">Fully Automated Funding CRM</h3>
         <div class="law-divider" aria-hidden="true"></div>
         <p>A fully automated funding CRM to keep track of and nurture your funding clients — from intake to approval, without leaving Scores OS.</p>
+      </div>
+      <!-- Patrick: Outsource Portal (approved voiced video v2) + description -->
+      <div class="hero-video funding-video outsource-video">
+        <video id="outVideo" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/brand/outsource-portal-feature-poster.jpg" aria-label="Score OS Outsource Portal feature video">
+          <source src="./assets/brand/outsource-portal-feature.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="hero-sound" id="outSound" aria-pressed="false" aria-label="Unmute video">
+          <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+          <span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>
+        </button>
+      </div>
+      <div class="law-feature outsource-feature" id="outsource-portal" aria-labelledby="outsource-feature-title">
+        <span class="law-pill">Built-In Outsource Portal</span>
+        <h3 id="outsource-feature-title">One Login. Every Agency. Effortless Outsourcing.</h3>
+        <div class="law-divider" aria-hidden="true"></div>
+        <p>Outsourcers no longer have to juggle logins across multiple CRMs to handle their clients. Agencies simply connect by email right inside ScoreOS, assign files with priority and notes in seconds, and outsourcers manage every agency's caseload from one clean dashboard — with zero shared passwords, built-in affiliate tracking, and a full activity log.</p>
       </div>
       <div class="migration-card" id="migration" aria-labelledby="migration-title">
         <span class="law-pill">Seamless Migration</span>
@@ -927,7 +951,7 @@
 </script>
 <script>
 (function(){
-  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound'],['lawVideo','lawSound'],['fundVideo','fundSound']].map(function(p){
+  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound'],['lawVideo','lawSound'],['fundVideo','fundSound'],['outVideo','outSound']].map(function(p){
     return {v:document.getElementById(p[0]), b:document.getElementById(p[1])};
   }).filter(function(p){ return p.v && p.b; });
   if(!pairs.length) return;
@@ -995,7 +1019,7 @@
 
   document.addEventListener('touchstart', function once(){ pairs.forEach(function(p){ if(p.v.paused) tryPlay(p.v); }); document.removeEventListener('touchstart', once); }, {passive:true});
   /* Play the explainer and law-library videos only while on screen (saves mobile data/battery) */
-  ['ecoVideo','lawVideo','fundVideo'].forEach(function(id){
+  ['ecoVideo','lawVideo','fundVideo','outVideo'].forEach(function(id){
     var eco=document.getElementById(id);
     if(eco && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) tryPlay(eco); else eco.pause(); }); }, {threshold:0.15}).observe(eco);
