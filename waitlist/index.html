@@ -307,6 +307,21 @@
   .law-card h3{font-size:21px; font-weight:800; margin-bottom:8px}
   .law-card p{color:var(--muted); font-size:15.5px}
   @media (max-width:680px){ .law-cards{grid-template-columns:1fr; gap:16px; margin-top:22px} .law-video{border-radius:16px} }
+
+  /* Patrick: merge the two law-library cards into one high-energy card */
+  .law-feature{position:relative; max-width:900px; margin:30px auto 0; padding:38px 44px 36px; border-radius:28px; overflow:hidden; text-align:center; color:#EAF3EC;
+    background:radial-gradient(520px 260px at 50% 0%, rgba(252,195,37,.22), transparent 70%), linear-gradient(160deg, #025D25 0%, var(--green-deep) 60%, #01260f 100%);
+    border:2px solid rgba(252,195,37,.75); box-shadow:0 30px 60px -28px rgba(1,51,20,.65), 0 0 0 6px rgba(252,195,37,.10)}
+  .law-feature::before{content:""; position:absolute; left:50%; top:0; transform:translateX(-50%); width:160px; height:6px; border-radius:0 0 6px 6px; background:var(--gold)}
+  .law-pill{display:inline-block; background:var(--gold); color:var(--green-deep); border-radius:999px; padding:7px 18px; font-size:12.5px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; box-shadow:0 8px 20px -10px rgba(252,195,37,.9)}
+  .law-feature h3{color:#fff; font-size:clamp(24px,3vw,36px); font-weight:900; line-height:1.18; margin:18px auto 0; max-width:760px; text-wrap:balance}
+  .law-feature h3 .bang{color:var(--gold)}
+  .law-divider{width:64px; height:4px; border-radius:2px; background:var(--gold); margin:18px auto}
+  .law-feature p{color:#DCEBDF; font-size:clamp(16px,1.5vw,19px); max-width:720px; margin:0 auto; text-wrap:balance}
+  .law-callouts{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:24px}
+  .law-callouts span{display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; border:1.5px solid rgba(252,195,37,.8); background:rgba(255,255,255,.06); color:#fff; font-weight:800; font-size:14.5px}
+  .law-callouts span::before{content:"✓"; color:var(--gold); font-weight:900}
+  @media (max-width:680px){ .law-feature{margin-top:22px; padding:32px 20px 28px; border-radius:22px} .law-callouts span{font-size:13.5px; padding:8px 14px} }
 </style>
 </head>
 <body>
@@ -396,16 +411,14 @@
           <span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>
         </button>
       </div>
-      <div class="law-cards">
-        <div class="law-card">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FCC325" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg></div>
-          <h3>Extensive Consumer Law Library</h3>
-          <p>Built for disputing negative items on any credit report, backed by AI.</p>
-        </div>
-        <div class="law-card">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FCC325" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
-          <h3>Fully Automatic Disputing</h3>
-          <p>Go from client onboarded to dispute letters drafted in one click.</p>
+      <div class="law-feature">
+        <span class="law-pill">AI-Powered Dispute Engine</span>
+        <h3>Extensive Consumer Law Library + Fully Automatic Disputing<span class="bang">!</span></h3>
+        <div class="law-divider" aria-hidden="true"></div>
+        <p>Challenge negative items on any credit report with a powerhouse consumer law library backed by AI — and go from client onboarded to dispute letters drafted in one click!</p>
+        <div class="law-callouts">
+          <span>Extensive Consumer Law Library</span>
+          <span>Onboarded → Letters Drafted in 1 Click!</span>
         </div>
       </div>
     </div>
