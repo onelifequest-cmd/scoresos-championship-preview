@@ -167,6 +167,13 @@
   /* Maxine band */
   .maxine-band{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .mb-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:center}
+  /* Patrick: Maxine looked stretched vertically - keep her natural proportions (height attr was kept while width shrank) */
+  .mb-photo img{width:100%; height:auto; display:block}
+  /* Patrick: FICO score compatible line - centered callout under hero value highlights */
+  .fico-callout{display:flex; align-items:center; justify-content:center; gap:12px; width:fit-content; max-width:100%; margin:22px auto 0; padding:12px 22px 12px 14px; border-radius:999px;
+    background:var(--green-deep); color:#fff; border:1.5px solid var(--gold); box-shadow:0 14px 30px -18px rgba(1,51,20,.55); font-weight:700; font-size:clamp(14.5px,1.4vw,17px); line-height:1.35; text-align:center; text-wrap:balance}
+  .fico-callout .fico-tag{flex:none; background:var(--gold); color:var(--green-deep); font-weight:900; font-size:13px; letter-spacing:.04em; padding:4px 10px; border-radius:999px}
+  @media (max-width:680px){ .fico-callout{flex-direction:column; gap:8px; border-radius:20px; padding:14px 16px; margin-top:18px} }
   .mb-photo{width:min(340px,100%); margin:0 auto; border-radius:28px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); background:var(--off)}
   .mb-grid h2{font-size:clamp(30px,3.4vw,44px); font-weight:900; margin:14px 0 14px}
   .mb-grid ul{list-style:none; padding:0; margin:20px 0 28px; display:grid; gap:10px}
@@ -408,6 +415,8 @@
           <li>Funding opportunities</li>
           <li>Business growth</li>
         </ul>
+        <!-- Patrick: FICO score compatible line -->
+        <p class="fico-callout"><span class="fico-tag">FICO&reg;</span><span>FICO score compatible for precise monitoring — we use the same models the banks do</span></p>
       </div>
       <div class="hero-visual hero-eco">
         <!-- Patrick's ecosystem explainer video replaces the static "Meet Maxine." hero card (badges/pills removed) -->
