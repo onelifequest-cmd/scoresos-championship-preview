@@ -361,6 +361,13 @@
   .outsource-feature h3{max-width:760px}
   @media (max-width:680px){ .outsource-video{margin-top:30px; border-radius:16px} .outsource-feature{margin-top:22px} }
 
+  /* Patrick: In-App Video Chat feature video + description card (approved voiced video) */
+  .videochat-video{width:min(900px,100%); margin:44px auto 0; aspect-ratio:16/9; background-image:url('./assets/brand/in-app-video-chat-feature-poster.jpg')}
+  .videochat-video video{width:100%; height:100%; object-fit:contain; background:#000}
+  .videochat-feature{margin-top:30px}
+  .videochat-feature h3{max-width:760px}
+  @media (max-width:680px){ .videochat-video{margin-top:30px; border-radius:16px} .videochat-feature{margin-top:22px} }
+
   /* Patrick: switching from other software, we help with the transition 100% */
   .migration-card{position:relative; max-width:900px; margin:28px auto 0; padding:40px 44px 38px; border-radius:28px; overflow:hidden; text-align:center;
     background:linear-gradient(180deg,#FFFDF6 0%, #FBF7EA 100%); border:2px solid var(--green-deep);
@@ -511,6 +518,23 @@
         <h3 id="outsource-feature-title">One Login. Every Agency. Effortless Outsourcing.</h3>
         <div class="law-divider" aria-hidden="true"></div>
         <p>Outsourcers no longer have to juggle logins across multiple CRMs to handle their clients. Agencies simply connect by email right inside ScoreOS, assign files with priority and notes in seconds, and outsourcers manage every agency's caseload from one clean dashboard — with zero shared passwords, built-in affiliate tracking, and a full activity log.</p>
+      </div>
+      <!-- Patrick: In-App Video Chat (approved voiced video) + description -->
+      <div class="hero-video funding-video videochat-video">
+        <video id="chatVideo" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/brand/in-app-video-chat-feature-poster.jpg" aria-label="Score OS In-App Video Chat feature video">
+          <source src="./assets/brand/in-app-video-chat-feature.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="hero-sound" id="chatSound" aria-pressed="false" aria-label="Unmute video">
+          <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+          <span class="lbl-muted">Tap for sound</span><span class="lbl-on">Sound on</span>
+        </button>
+      </div>
+      <div class="law-feature videochat-feature" id="in-app-video-chat" aria-labelledby="videochat-feature-title">
+        <span class="law-pill">In-App Video Chat</span>
+        <h3 id="videochat-feature-title">Team Calls &amp; Client Updates — Right Inside Score OS.</h3>
+        <div class="law-divider" aria-hidden="true"></div>
+        <p>Chat with your team or walk a client through their latest update over video directly from the software — no extra links, no jumping between apps. Built to keep your team fast, efficient, and delivering outstanding service to every client.</p>
       </div>
       <div class="migration-card" id="migration" aria-labelledby="migration-title">
         <span class="law-pill">Seamless Migration</span>
@@ -951,7 +975,7 @@
 </script>
 <script>
 (function(){
-  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound'],['lawVideo','lawSound'],['fundVideo','fundSound'],['outVideo','outSound']].map(function(p){
+  var pairs=[['heroVideo','heroSound'],['ecoVideo','ecoSound'],['lawVideo','lawSound'],['fundVideo','fundSound'],['outVideo','outSound'],['chatVideo','chatSound']].map(function(p){
     return {v:document.getElementById(p[0]), b:document.getElementById(p[1])};
   }).filter(function(p){ return p.v && p.b; });
   if(!pairs.length) return;
@@ -1019,7 +1043,7 @@
 
   document.addEventListener('touchstart', function once(){ pairs.forEach(function(p){ if(p.v.paused) tryPlay(p.v); }); document.removeEventListener('touchstart', once); }, {passive:true});
   /* Play the explainer and law-library videos only while on screen (saves mobile data/battery) */
-  ['ecoVideo','lawVideo','fundVideo','outVideo'].forEach(function(id){
+  ['ecoVideo','lawVideo','fundVideo','outVideo','chatVideo'].forEach(function(id){
     var eco=document.getElementById(id);
     if(eco && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) tryPlay(eco); else eco.pause(); }); }, {threshold:0.15}).observe(eco);
