@@ -165,6 +165,9 @@
 
   /* Maxine band */
   .maxine-band{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  /* Patrick: Meet Maxine now sits directly under the green Consumer Law Library card, above Funding OS */
+  .maxine-band{border-top:0; padding-top:52px; padding-bottom:64px}
+  @media (max-width:680px){ .maxine-band{padding-top:36px; padding-bottom:48px} }
   .mb-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:center}
   /* Patrick: Maxine looked stretched vertically - keep her natural proportions (height attr was kept while width shrank) */
   .mb-photo img{width:100%; height:auto; display:block}
@@ -375,6 +378,8 @@
   .migration-card h3{color:var(--green-deep); font-size:clamp(24px,3vw,36px); font-weight:900; line-height:1.18; margin:18px auto 0; max-width:760px; text-align:center; text-wrap:balance}
   .migration-card p{color:#2E4436; font-size:clamp(16px,1.5vw,19px); max-width:720px; margin:0 auto; text-align:center; text-wrap:balance}
   @media (max-width:680px){ .migration-card{margin-top:20px; padding:32px 20px 28px; border-radius:22px} }
+  /* Patrick: Maxine moved under the green card - one divider between Maxine and Funding OS, balanced spacing */
+  .fundingfeat{border-top:0}
 </style>
 </head>
 <body>
@@ -477,6 +482,24 @@
     </div>
   </section>
 
+  <!-- MAXINE (Patrick: "Put Maxine under the green card with her introduction") -->
+  <section class="maxine-band" id="maxine" aria-labelledby="maxine-title">
+    <div class="wrap mb-grid">
+      <div class="mb-photo"><img src="./assets/brand/maxine-web.jpg" alt="Maxine, the ScoreOS AI assistant" width="600" height="696" loading="lazy"></div>
+      <div>
+        <span class="eyebrow">Your intelligent financial assistant</span>
+        <h2 id="maxine-title">Meet Maxine.</h2>
+        <p class="lead">Discover how one intelligent platform takes you beyond credit repair and connects financial goals with real-world opportunities.</p>
+        <ul>
+          <li>Analyzes the specific negative item and account history</li>
+          <li>Drafts unique, tailored dispute letters</li>
+          <li>Cites FCRA issues based on the finding</li>
+          <li>A person reviews and approves before anything goes out</li>
+        </ul>
+        <a class="btn btn-gold js-waitlist" href="#waitlist">Get Early Access <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
   <!-- FUNDING OS (Patrick: "Add this under it, and then put a screenshot of the funding OS card under it") -->
   <section class="fundingfeat" id="funding-os-feature" aria-labelledby="funding-feature-title">
     <div class="wrap">
@@ -617,25 +640,6 @@
         <article class="who-card"><span class="tag">Agency Owner</span><h3>Credit repair agencies</h3><p>Everything a credit repair agency needs to launch, run and scale, in one platform.</p></article>
         <article class="who-card"><span class="tag">Outsourcer</span><h3>Outsourcing companies</h3><p>Manage client work across agencies, with team assignments, dispute workflow and letter tools.</p></article>
         <article class="who-card"><span class="tag">DIY</span><h3>Fixing your own credit</h3><p>Your own secure credit portal with an AI credit audit and action plan. Results vary.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAXINE -->
-  <section class="maxine-band" id="maxine" aria-labelledby="maxine-title">
-    <div class="wrap mb-grid">
-      <div class="mb-photo"><img src="./assets/brand/maxine-web.jpg" alt="Maxine, the ScoreOS AI assistant" width="600" height="696" loading="lazy"></div>
-      <div>
-        <span class="eyebrow">Your intelligent financial assistant</span>
-        <h2 id="maxine-title">Meet Maxine.</h2>
-        <p class="lead">Discover how one intelligent platform takes you beyond credit repair and connects financial goals with real-world opportunities.</p>
-        <ul>
-          <li>Analyzes the specific negative item and account history</li>
-          <li>Drafts unique, tailored dispute letters</li>
-          <li>Cites FCRA issues based on the finding</li>
-          <li>A person reviews and approves before anything goes out</li>
-        </ul>
-        <a class="btn btn-gold js-waitlist" href="#waitlist">Get Early Access <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
